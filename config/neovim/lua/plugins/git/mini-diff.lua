@@ -1,7 +1,7 @@
 return {
     "nvim-mini/mini.diff",
     version = "*",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
     keys = {
         {
             "<leader>gd",
