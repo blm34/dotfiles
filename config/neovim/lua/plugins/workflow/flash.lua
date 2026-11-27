@@ -1,6 +1,6 @@
 return {
     "folke/flash.nvim",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
     opts = {
         labels = "asdfghjklqwertyuiopzxcvbnm",
         search = {

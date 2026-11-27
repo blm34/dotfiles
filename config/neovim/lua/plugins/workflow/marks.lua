@@ -2,7 +2,7 @@ vim.api.nvim_set_hl(0, "MarkSignHL", { fg = "#C4746E", bold = true })
 
 return {
     "chentoast/marks.nvim",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
     opts = {
         builtin_marks = { "'", "." },
         default_mappings = true,

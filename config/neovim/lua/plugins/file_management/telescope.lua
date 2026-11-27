@@ -4,6 +4,7 @@ return {
     dependencies = {
         'nvim-lua/plenary.nvim',
     },
+    cmd = "Telescope",
     keys = {
         {
             '<leader>ff',
