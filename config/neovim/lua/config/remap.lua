@@ -40,8 +40,14 @@ vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>k", { desc = "Move to window below
 vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>l", { desc = "Move to window above" })
 
 -- Window commands
-vim.keymap.set("n", "<leader>wq", ":q<cr>", { desc = "Close window" })
-vim.keymap.set("n", "<leader>wqa", ":qa<cr>", { desc = "Close all windows" })
+vim.keymap.set("n", "<leader>wq", "<cmd>q<cr>", { desc = "Close window" })
+vim.keymap.set("n", "<leader>wQ", "<cmd>qa<cr>", { desc = "Close all windows" })
+vim.keymap.set("n", "<leader>wH", "<C-w>H", { desc = "Move window to left" })
+vim.keymap.set("n", "<leader>wL", "<C-w>L", { desc = "Move window to right" })
+vim.keymap.set("n", "<leader>wJ", "<C-w>J", { desc = "Move window to bottom" })
+vim.keymap.set("n", "<leader>wK", "<C-w>K", { desc = "Move window to top" })
+vim.keymap.set("n", "<leader>wv", "<cmd>vsp<cr>", { desc = "Vertical split" })
+vim.keymap.set("n", "<leader>ws", "<cmd>sp<cr>", { desc = "Horizontal split" })
 
 -- Tab commands
 vim.keymap.set("n", "<leader>Tn", "<cmd>tab split<cr>", { desc = "New tab page" })
