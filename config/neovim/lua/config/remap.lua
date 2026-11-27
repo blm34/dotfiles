@@ -43,6 +43,14 @@ vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>l", { desc = "Move to window above
 vim.keymap.set("n", "<leader>wq", ":q<cr>", { desc = "Close window" })
 vim.keymap.set("n", "<leader>wqa", ":qa<cr>", { desc = "Close all windows" })
 
+-- Tab commands
+vim.keymap.set("n", "<leader>Tn", "<cmd>tab split<cr>", { desc = "New tab page" })
+vim.keymap.set("n", "<leader>Tq", "<cmd>tabclose<cr>", { desc = "Close tab page" })
+vim.keymap.set("n", "<leader>Tl", "<cmd>tabn<cr>", { desc = "Next tab" })
+vim.keymap.set("n", "<leader>Th", "<cmd>tabp<cr>", { desc = "Previous tab" })
+vim.keymap.set("n", "<leader>T.", "<cmd>+tabmove<cr>", { desc = "Move tab right" })
+vim.keymap.set("n", "<leader>T,", "<cmd>-tabmove<cr>", { desc = "Move tab left" })
+
 -- Save changes
 vim.keymap.set("n", "<leader>s", ":w<cr>", { desc = "Save current buffer" })
 vim.keymap.set("n", "<leader>S", ":wa<cr>", { desc = "Save all buffers" })
