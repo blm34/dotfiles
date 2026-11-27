@@ -1,56 +1,77 @@
+local function git_branch()
+    local ok, result = pcall(function()
+        return vim.system(
+            { "git", "branch", "--show-current" },
+            { text = true, cwd = vim.fn.getcwd() }
+        ):wait(500)
+    end)
+
+    if not ok or result.code ~= 0 then
+        return nil
+    end
+
+    local branch = vim.trim(result.stdout or "")
+    return branch ~= "" and branch or nil
+end
+
 return {
     {
         "nvimdev/dashboard-nvim",
-        event = "VimEnter",
+        -- Only load when nvim is started with no arguments
+        event = function()
+            return vim.fn.argc(-1) == 0 and { "VimEnter" } or {}
+        end,
+        cmd = "Dashboard",
         dependencies = {
             "nvim-tree/nvim-web-devicons",
             "amansingh-afk/milli.nvim",
         },
         config = function()
-            local splash = require("milli").load({ splash = "neovim" })
+            -- Generate the dashboard contents
+            local function item(icon, desc, key, action)
+                return {
+                    icon = icon .. "  ",
+                    icon_hl = "Function",
+                    desc = desc,
+                    desc_hl = "String",
+                    key = key,
+                    key_hl = "Number",
+                    key_format = " [%s]",
+                    action = action,
+                }
+            end
+
+            contents = {
+                item("", "Find File", "f", "Telescope find_files"),
+                item("", "Search Content", "s", "Telescope live_grep"),
+                item("", "New File", "n", "enew | startinsert"),
+                item("", "Recent Files", "r", "Telescope oldfiles"),
+                item("", "Neovim Config", "c",
+                    function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") }) end),
+                item("", "Update Plugins", "u", "Lazy"),
+                item("󰈆", "Quit", "q", "qa"),
+            }
+
+            -- Parse the footer
+            local cwd = vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
+            local footer = { "", "  " .. cwd }
+
+            local branch = git_branch()
+            if branch then
+                footer[#footer] = footer[#footer] .. "  ⸱    " .. branch
+            end
+
+            local v = vim.version()
+            footer[#footer + 1] = ""
+            footer[#footer + 1] = ("nvim v%d.%d.%d"):format(v.major, v.minor, v.patch)
 
             require("dashboard").setup({
                 theme = "doom",
+                hide = { statusline = true, tabline = true, winbar = true },
                 config = {
-                    header = splash.frames[1],
-                    center = {
-                        {
-                            icon = " ",
-                            desc = "Find File",
-                            key = "f",
-                            key_format = " [%s]",
-                            action = "Telescope find_files",
-                        },
-                        {
-                            icon = " ",
-                            desc = "Search Content",
-                            key = "s",
-                            key_format = " [%s]",
-                            action = "Telescope live_grep",
-                        },
-                        {
-                            icon = " ",
-                            desc = "Recent Files",
-                            key = "r",
-                            key_format = " [%s]",
-                            action = "Telescope oldfiles",
-                        },
-                        {
-                            icon = " ",
-                            desc = "Neovim Config",
-                            key = "c",
-                            key_format = " [%s]",
-                            action = "Telescope find_files cwd=" .. vim.fn.stdpath("config"),
-                        },
-                        {
-                            icon = "󰊳 ",
-                            desc = "Update Plugins",
-                            key = "u",
-                            key_format = " [%s]",
-                            action = "Lazy",
-                        },
-                    },
-                    footer = {},
+                    header = require("milli").load({ splash = "neovim" }).frames[1],
+                    center = contents,
+                    footer = footer,
                     vertical_center = true,
                 },
             })
