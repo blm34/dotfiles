@@ -1,6 +1,5 @@
 return {
     "folke/which-key.nvim",
-    event = "VeryLazy",
     opts = {
         preset = "helix",
         delay = 1000,
@@ -49,7 +48,11 @@ return {
     keys = {
         {
             "<leader>?",
-            function() require("which-key").show({ global = true }) end,
+            function()
+                vim.schedule(function()
+                    require("which-key").show({ global = true })
+                end)
+            end,
             desc = "Open which-key",
         },
     },
