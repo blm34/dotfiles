@@ -17,7 +17,12 @@ return {
         {
             "<leader>o",
             "<cmd>Oil --float<cr>",
-            desc = "Open oil",
+            desc = "Open oil in floating window",
+        },
+        {
+            "<leader>O",
+            "<cmd>topleft 40vsplit | Oil<cr>",
+            desc = "Open oil in vertical split",
         }
     },
     opts = {
