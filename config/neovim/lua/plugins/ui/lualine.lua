@@ -43,7 +43,7 @@ return {
                 component_separators = { left = "", right = "" },
                 icons_enabled = true,
                 globalstatus = false,
-                disabled_filetypes = { 'NvimTree' },
+                disabled_filetypes = { "nvim-undotree", "oil" },
             },
             sections = {
                 lualine_a = {
