@@ -56,6 +56,8 @@ local function preview_entry()
 end
 
 vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("blm34/qfl", { clear = true }),
+    desc = "Set keymaps local to the qfl",
     pattern = "qf",
     callback = function()
         vim.keymap.set("n", "dd", delete_qfl_line, { buffer = true, desc = "Delete qf entry" })
