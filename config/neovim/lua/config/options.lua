@@ -30,7 +30,7 @@ vim.o.winborder = 'rounded'
 
 -- Show whitespace
 vim.opt.list = true
-vim.opt.listchars = { trail = '⋅' }
+vim.opt.listchars = { trail = "⋅", nbsp = "␣" }
 
 -- Enable 24-bit RGB colours in the terminal
 vim.opt.termguicolors = true
