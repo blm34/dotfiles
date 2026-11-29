@@ -49,6 +49,12 @@ vim.keymap.set("n", "<leader>wK", "<C-w>K", { desc = "Move window to top" })
 vim.keymap.set("n", "<leader>wv", "<cmd>vsp<cr>", { desc = "Vertical split" })
 vim.keymap.set("n", "<leader>ws", "<cmd>sp<cr>", { desc = "Horizontal split" })
 
+-- Buffer commands
+vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer" })
+vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>bb", "<cmd>b#<cr>", { desc = "Switch to previous buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>bd<cr>", { desc = "Delete buffer" })
+
 -- Tab commands
 vim.keymap.set("n", "<leader>Tn", "<cmd>tab split<cr>", { desc = "New tab page" })
 vim.keymap.set("n", "<leader>Tq", "<cmd>tabclose<cr>", { desc = "Close tab page" })
