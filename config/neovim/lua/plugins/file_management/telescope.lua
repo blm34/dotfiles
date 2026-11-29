@@ -42,26 +42,6 @@ return {
             desc = 'Search keymaps in telescope',
         },
         {
-            '<leader>flr',
-            function() require("telescope.builtin").lsp_references() end,
-            desc = 'Search LSP references',
-        },
-        {
-            '<leader>fli',
-            function() require("telescope.builtin").lsp_incoming_calls() end,
-            desc = 'Search LSP incoming calls',
-        },
-        {
-            '<leader>fld',
-            function() require("telescope.builtin").lsp_document_symbols() end,
-            desc = 'Search LSP document symbols',
-        },
-        {
-            '<leader>flw',
-            function() require("telescope.builtin").lsp_dynamic_workspace_symbols() end,
-            desc = 'Search LSP workspace symbols',
-        },
-        {
             '<leader>fgc',
             function() require("telescope.builtin").git_commits() end,
             desc = 'Search git commits',

@@ -1,5 +1,3 @@
-local handlers = require("helpers.lsp_handlers")
-
 local is_windows = require("helpers.os").is_windows
 
 local function get_python_path(root_dir)
@@ -31,8 +29,6 @@ local function get_python_path(root_dir)
 end
 
 return {
-    on_attach = handlers.on_attach,
-    capabilities = handlers.capabilities,
     root_markers = {
         "pyproject.toml",
         "setup.py",

@@ -76,3 +76,7 @@ vim.keymap.set("n", "<C-Left>", function() vim.cmd("vertical resize -1") end, { 
 vim.keymap.set("n", "<C-Right>", function() vim.cmd("vertical resize +1") end, { desc = "Increase window width" })
 vim.keymap.set("n", "<C-Down>", function() vim.cmd("resize -1") end, { desc = "Decrease window height" })
 vim.keymap.set("n", "<C-Up>", function() vim.cmd("resize +1") end, { desc = "Increase window height" })
+
+-- Custom jumps
+vim.keymap.set("n", "[e", function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR }) end, { desc = "Previous error" })
+vim.keymap.set("n", "]e", function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end, { desc = "Next error" })
