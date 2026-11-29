@@ -1,5 +1,4 @@
 -- Toggle line numbers on/off depending on current mode/active window
-
 local line_numbers_group = vim.api.nvim_create_augroup('blm34/toggle_line_numbers', { clear = true })
 
 vim.api.nvim_create_autocmd({ 'BufEnter', 'FocusGained', 'InsertLeave', 'CmdlineLeave', 'WinEnter' }, {
@@ -27,6 +26,21 @@ vim.api.nvim_create_autocmd({ 'BufLeave', 'FocusLost', 'InsertEnter', 'CmdlineEn
             end
         end
     end,
+})
+
+-- Turn off cursor line in inactive windows
+local cursor_line_group = vim.api.nvim_create_augroup('blm34/toggle_cursor_line', { clear = true })
+
+vim.api.nvim_create_autocmd({ "WinLeave" }, {
+    group = cursor_line_group,
+    desc = "Turn off cursor line in inactive window",
+    callback = function() vim.opt_local.cursorline = false end,
+})
+
+vim.api.nvim_create_autocmd({ "WinEnter" }, {
+    group = cursor_line_group,
+    desc = "Turn on cursor line in active window",
+    callback = function() vim.opt_local.cursorline = true end,
 })
 
 -- Update buffers if changed and not modified
