@@ -50,6 +50,7 @@ return {
                 { name = "luasnip" },  -- snippets
                 { name = "buffer" },   -- words in current buffer
                 { name = "path" },     -- file paths
+                { name = "lazydev", group_index = 0 }
             }),
         })
     end
