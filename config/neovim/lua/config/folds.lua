@@ -1,3 +1,5 @@
+local icons = require("icons").folding
+
 --  Text to show on closed folds
 _G.CustomFoldText = function()
     local start_line = vim.v.foldstart
@@ -8,7 +10,7 @@ _G.CustomFoldText = function()
 
     return {
         { first_line, "Folded" },
-        { "  󰁂 " .. line_count, "Comment" },
+        { "  " .. icons.contains .. " " .. line_count, "Comment" },
     }
 end
 
@@ -26,8 +28,8 @@ vim.opt.foldtext = "v:lua.CustomFoldText()"
 -- Characters to use to show folds in fold column
 vim.opt.fillchars = {
     fold = ' ',
-    foldclose = '',
-    foldopen = '',
+    foldclose = icons.closed,
+    foldopen = icons.open,
     foldsep = ' ',
     foldinner = ' ',
 }
