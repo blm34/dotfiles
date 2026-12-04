@@ -61,6 +61,9 @@ if vim.fn.isdirectory(vim.opt.undodir:get()[1]) == 0 then
     vim.fn.mkdir(vim.opt.undodir:get()[1], "p")
 end
 
+-- Only show cmd line when required
+vim.o.cmdheight = 0
+
 -- Ignore files matching patterns in wildcards
 vim.opt.wildignore:append {
     '*.pyc',
