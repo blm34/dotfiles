@@ -84,6 +84,10 @@ return {
                         "diagnostics",
                         sources = { 'nvim_diagnostic' },
                     },
+                    {
+                        require("lazy.status").updates,
+                        cond = require("lazy.status").has_updates,
+                    },
                 },
                 lualine_y = {
                     {
