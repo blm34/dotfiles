@@ -1,7 +1,7 @@
 local icons = require("icons").diagnostics
 
 -- Inject blink completion capabilities into all servers
--- vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
+vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
 vim.g.autoformat_enabled = true
 local function toggle_autoformat()

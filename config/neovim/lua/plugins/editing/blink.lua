@@ -1,0 +1,60 @@
+return {
+    "saghen/blink.cmp",
+    event = "InsertEnter",
+    version = "1.*",
+    opts = {
+        keymap = {
+            preset = "none",
+            ["<Tab>"] = { "select_next", "fallback" },
+            ["<S-Tab>"] = { "select_prev", "fallback" },
+            ["<CR>"] = { "accept", "fallback" },
+            ["<C-e>"] = { "hide", "fallback" },
+            ["<C-u>"] = { "scroll_documentation_up", "fallback" },
+            ["<C-d>"] = { "scroll_documentation_down", "fallback" },
+            ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
+
+            ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+        },
+
+        completion = {
+            list = {
+                selection = { preselect = false, auto_insert = true },
+            },
+            menu = {
+                draw = {
+                    gap = 2,
+                    columns = {
+                        { "kind_icon", "label", "label_description", gap = 1 },
+                        { "kind", "source_name", gap = 1 },
+                    },
+                },
+            },
+            documentation = { auto_show = true, auto_show_delay_ms = 500 },
+        },
+
+        sources = {
+            default = { "lsp", "path", "snippets", "buffer" },
+            per_filetype = {
+                lua = { inherit_defaults = true, "lazydev" },
+            },
+            providers = {
+                lazydev = {
+                    name = "LazyDev",
+                    module = "lazydev.integrations.blink",
+                    score_offset = 100,
+                },
+            },
+        },
+
+        signature = {
+            enabled = true,
+            window = {
+                min_width = 1,
+                max_width = 120,
+                max_height = 20,
+                show_documentation = true,
+            },
+        },
+    },
+    opts_extend = { "sources.default" },
+}

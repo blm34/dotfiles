@@ -22,5 +22,8 @@ return {
         messages = { enabled = false },
         popupmenu = { enabled = false },
         notify = { enabled = true },
+        lsp = {
+            signature = { enabled = false },
+        },
     },
 }
