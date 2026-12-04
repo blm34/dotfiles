@@ -38,7 +38,7 @@ return {
     config = function()
         require("lualine").setup({
             options = {
-                theme = "tomorrow_night",
+                theme = require("catppuccin.utils.lualine")("mocha"),
                 section_separators = { left = "", right = "" },
                 component_separators = { left = "", right = "" },
                 icons_enabled = true,
