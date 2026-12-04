@@ -6,6 +6,7 @@ vim.g.loaded_netrwPlugin = 1
 require("config.options")
 require("config.remap")
 require("config.autocmds")
+require("config.colour_column")
 require("config.lazy")
 require("config.folds")
 require("config.undotree")

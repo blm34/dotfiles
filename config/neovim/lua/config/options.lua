@@ -52,9 +52,6 @@ vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 300
 vim.opt.timeoutlen = 1000
 
--- Show a vertical guidline at column 80
-vim.opt.colorcolumn = "80"
-
 -- Define directory for undo files
 vim.opt.undofile = true
 vim.opt.undodir = { vim.fs.joinpath(vim.fn.stdpath("data"), "undo") }
