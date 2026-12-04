@@ -15,4 +15,6 @@ M.folding = {
     contains = "󰁂",
 }
 
+M.code_action = "💡"
+
 return M
