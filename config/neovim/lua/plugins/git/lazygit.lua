@@ -5,6 +5,8 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+vim.g.lazygit_floating_window_scaling_factor = 0.97
+
 return {
     "kdheepak/lazygit.nvim",
     lazy = true,
