@@ -30,7 +30,7 @@ require("lazy").setup({
     },
     -- automatically check for plugin updates
     checker = { enabled = true, notify = false },
-    change_detection = { notify = true }
+    change_detection = { notify = false }
 })
 
 vim.keymap.set('n', '<leader>L', vim.cmd.Lazy, { desc = "Open Lazy Plugin Manager" })
