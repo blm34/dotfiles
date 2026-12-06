@@ -21,6 +21,7 @@ return {
     },
 
     keys = {
-        { "<leader>gg", "<CMD>LazyGit<CR>", desc = "Open LazyGit" }
+        { "<leader>gg", "<CMD>LazyGit<CR>", desc = "Open LazyGit" },
+        { "<leader>gh", "<CMD>LazyGitFilterCurrentFile<CR>", desc = "Current file's commits" },
     },
 }
