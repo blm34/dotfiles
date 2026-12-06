@@ -1,6 +1,7 @@
 return {
     "saghen/blink.cmp",
     event = "InsertEnter",
+    dependencies = { "L3MON4D3/LuaSnip" },
     version = "1.*",
     opts = {
         keymap = {
@@ -14,7 +15,12 @@ return {
             ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
 
             ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+
+            ["<C-l>"] = { "snippet_forward", "fallback" },
+            ["<C-h>"] = { "snippet_backward", "fallback" },
         },
+
+        snippets = { preset = "luasnip" },
 
         completion = {
             list = {
