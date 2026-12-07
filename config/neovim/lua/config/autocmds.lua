@@ -120,3 +120,11 @@ vim.api.nvim_create_autocmd("FileType", {
     },
     callback = function() vim.opt_local.formatoptions:remove({ "c", "r", "o" }) end,
 })
+
+-- Add syntax highlighting to dotenv files
+vim.api.nvim_create_autocmd("BufRead", {
+    group = vim.api.nvim_create_augroup("blm34/dotenv_syntax_highlights", { clear = true }),
+    desc = "Add syntax highlighting to dotenv files",
+    pattern = { ".env", ".env.*" },
+    callback = function() vim.bo.filetype = "dosini" end,
+})
