@@ -109,3 +109,14 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = "help",
     command = "wincmd L",
 })
+
+-- Don't continue comments in a new line
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("blm34/auto_continue_comment", { clear = true }),
+    desc = "Don't autocontinue comments in certain filetypes",
+    pattern = {
+        "lua",
+        "python",
+    },
+    callback = function() vim.opt_local.formatoptions:remove({ "c", "r", "o" }) end,
+})
