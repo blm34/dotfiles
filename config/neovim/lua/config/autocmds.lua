@@ -101,3 +101,11 @@ vim.api.nvim_create_autocmd("FileType", {
         })
     end
 })
+
+-- Open help windows in a vertical split
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("blm34/vertical_split_help", { clear = true }),
+    desc = "Open help windows in a vertical split",
+    pattern = "help",
+    command = "wincmd L",
+})
