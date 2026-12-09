@@ -14,6 +14,13 @@ local function get_terminal_name()
     end
 end
 
+-- Show macro recording status
+local function macro_recording()
+    local reg = vim.fn.reg_recording()
+    if reg == "" then return "" end
+    return "recording @" .. reg
+end
+
 -- Shortened version of modes
 local mode_short = {
     ["NORMAL"]    = "NORM",
@@ -76,6 +83,9 @@ return {
                     }
                 },
                 lualine_x = {
+                    {
+                        macro_recording,
+                    },
                     {
                         "searchcount",
                         icon = "⌕",
