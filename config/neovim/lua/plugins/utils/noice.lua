@@ -24,6 +24,8 @@ return {
         notify = { enabled = true },
         lsp = {
             signature = { enabled = false },
+            hover = { enabled = false },
+            progress = { enabled = false },
         },
     },
 }
