@@ -18,7 +18,10 @@ return {
         },
     },
     opts = {
-        cmdline = { enabled = false },
+        cmdline = {
+            enabled = true,
+            view = "cmdline",
+        },
         messages = { enabled = false },
         popupmenu = { enabled = false },
         notify = { enabled = true },
