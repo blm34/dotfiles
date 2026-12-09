@@ -19,14 +19,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
     spec = {
         -- import your plugins
-        { import = "plugins.coding" },
-        { import = "plugins.editing" },
-        { import = "plugins.file_management" },
-        { import = "plugins.git" },
-        { import = "plugins.lsp" },
-        { import = "plugins.ui" },
-        { import = "plugins.utils" },
-        { import = "plugins.workflow" },
+        { import = "plugins" },
     },
     -- automatically check for plugin updates
     checker = { enabled = true, notify = false },
