@@ -17,24 +17,26 @@ end
 -- Show macro recording status
 local function macro_recording()
     local reg = vim.fn.reg_recording()
-    if reg == "" then return "" end
+    if reg == "" then
+        return ""
+    end
     return "recording @" .. reg
 end
 
 -- Shortened version of modes
 local mode_short = {
-    ["NORMAL"]    = "NORM",
-    ["INSERT"]    = "INS",
-    ["VISUAL"]    = "VIS",
-    ["V-LINE"]    = "VIS-L",
-    ["V-BLOCK"]   = "VIS-B",
+    ["NORMAL"] = "NORM",
+    ["INSERT"] = "INS",
+    ["VISUAL"] = "VIS",
+    ["V-LINE"] = "VIS-L",
+    ["V-BLOCK"] = "VIS-B",
     ["V-REPLACE"] = "VIS-R",
-    ["REPLACE"]   = "R",
-    ["COMMAND"]   = "CMD",
-    ["TERMINAL"]  = "TERM",
-    ["SELECT"]    = "S",
-    ["S-LINE"]    = "S-LINE",
-    ["S-BLOCK"]   = "S-BLOCK",
+    ["REPLACE"] = "R",
+    ["COMMAND"] = "CMD",
+    ["TERMINAL"] = "TERM",
+    ["SELECT"] = "S",
+    ["S-LINE"] = "S-LINE",
+    ["S-BLOCK"] = "S-BLOCK",
     ["O-PENDING"] = "O",
 }
 
@@ -56,8 +58,10 @@ return {
                 lualine_a = {
                     {
                         "mode",
-                        fmt = function(str) return mode_short[str] or str:sub(1, 1) end,
-                    }
+                        fmt = function(str)
+                            return mode_short[str] or str:sub(1, 1)
+                        end,
+                    },
                 },
                 lualine_b = {
                     {
@@ -65,22 +69,30 @@ return {
                         path = 4,
                         shorting_target = 40,
                         symbols = { modified = "●", unnamed = "", readonly = "" },
-                        cond = function() return vim.bo.buftype ~= "terminal" end
+                        cond = function()
+                            return vim.bo.buftype ~= "terminal"
+                        end,
                     },
                     {
                         get_terminal_name,
-                        cond = function() return vim.bo.buftype == "terminal" end
-                    }
+                        cond = function()
+                            return vim.bo.buftype == "terminal"
+                        end,
+                    },
                 },
                 lualine_c = {
                     {
                         "branch",
-                        cond = function() return vim.bo.buftype ~= "terminal" end
+                        cond = function()
+                            return vim.bo.buftype ~= "terminal"
+                        end,
                     },
                     {
                         "diff",
-                        cond = function() return vim.bo.buftype ~= "terminal" end
-                    }
+                        cond = function()
+                            return vim.bo.buftype ~= "terminal"
+                        end,
+                    },
                 },
                 lualine_x = {
                     {
@@ -92,7 +104,7 @@ return {
                     },
                     {
                         "diagnostics",
-                        sources = { 'nvim_diagnostic' },
+                        sources = { "nvim_diagnostic" },
                     },
                     {
                         require("lazy.status").updates,
@@ -118,18 +130,22 @@ return {
                         path = 4,
                         shorting_target = 40,
                         symbols = { modified = "●", unnamed = "", readonly = "" },
-                        cond = function() return vim.bo.buftype ~= "terminal" end
+                        cond = function()
+                            return vim.bo.buftype ~= "terminal"
+                        end,
                     },
                     {
                         get_terminal_name,
-                        cond = function() return vim.bo.buftype == "terminal" end,
-                    }
+                        cond = function()
+                            return vim.bo.buftype == "terminal"
+                        end,
+                    },
                 },
                 lualine_x = {},
                 lualine_y = {},
                 lualine_z = {},
             },
-            extensions = { "quickfix", "nvim-tree" }
+            extensions = { "quickfix", "nvim-tree" },
         })
-    end
+    end,
 }
