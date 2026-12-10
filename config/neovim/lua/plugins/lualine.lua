@@ -110,6 +110,10 @@ return {
                         require("lazy.status").updates,
                         cond = require("lazy.status").has_updates,
                     },
+                    {
+                        require("config.mason_updates").mason_update_count,
+                        cond = require("config.mason_updates").mason_has_updates,
+                    },
                 },
                 lualine_y = {
                     {
@@ -147,5 +151,7 @@ return {
             },
             extensions = { "quickfix", "nvim-tree" },
         })
+
+        vim.defer_fn(require("config.mason_updates").check_mason_updates, 3000)
     end,
 }
