@@ -149,7 +149,7 @@ return {
                 lualine_y = {},
                 lualine_z = {},
             },
-            extensions = { "quickfix", "nvim-tree" },
+            extensions = { "quickfix" },
         })
 
         vim.defer_fn(require("config.mason_updates").check_mason_updates, 3000)
