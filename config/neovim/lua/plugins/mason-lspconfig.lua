@@ -10,6 +10,7 @@ return {
             "basedpyright",  -- Python
             "ruff",          -- Python linting
             "lua_ls",        -- Lua
+            "stylua",        -- Lua linting
             "bashls",        -- Bash
             "marksman",      -- Markdown
             "texlab",        -- Latex

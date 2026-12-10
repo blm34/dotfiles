@@ -3,14 +3,6 @@ local icons = require("icons").diagnostics
 -- Inject blink completion capabilities into all servers
 vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
-vim.g.autoformat_enabled = true
-local function toggle_autoformat()
-    vim.g.autoformat_enabled = not vim.g.autoformat_enabled
-    local state = vim.g.autoformat_enabled and "enabled" or "disabled"
-    vim.notify("Autoformat on save: " .. state, vim.log.levels.INFO)
-end
-vim.keymap.set("n", "<leader>cF", toggle_autoformat, { desc = "Toggle format on save" })
-
 -- Sets up LSP keymaps and autocommands for the given buffer
 local function on_attach(client, bufnr)
     -- Shorthand for defining a keymap. `mode` defaults to 'n', and opts is
@@ -67,10 +59,6 @@ local function on_attach(client, bufnr)
 
     if client:supports_method("textDocument/rename") then
         keymap("<leader>rn", vim.lsp.buf.rename, "Smart rename")
-    end
-
-    if client:supports_method("textDocument/formatting") then
-        keymap("<leader>cf", function() vim.lsp.buf.format({ async = true }) end, "Format file")
     end
 
     -- Visual aids
