@@ -37,13 +37,13 @@ return {
     },
     keys = {
         {
-            "s",
+            "gs",
             function() require("flash").jump() end,
             mode = { "n", "x", "o" },
             desc = "Search with flash",
         },
         {
-            "S",
+            "gS",
             function() require("flash").treesitter() end,
             mode = { "n", "x", "o" },
             desc = "Flash Treesitter",
