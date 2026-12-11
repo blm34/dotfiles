@@ -82,12 +82,6 @@ local function on_attach(client, bufnr)
 
     if client:supports_method("textDocument/codeAction") then
         require("config.lightbulb").attach_lightbulb(bufnr, client)
-        keymap(
-            "<leader>ca",
-            vim.lsp.buf.code_action,
-            "See available code actions",
-            { "n", "v" }
-        )
     end
 
     if client:supports_method("textDocument/rename") then
