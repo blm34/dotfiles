@@ -27,6 +27,9 @@ return {
     },
     opts = {
         default_file_explorer = true,
+        win_options = {
+            signcolumn = "yes:2",
+        },
         lsp_file_methods = {
             timeout_ms = 5000,
             autosave_changes = "unmodified",
