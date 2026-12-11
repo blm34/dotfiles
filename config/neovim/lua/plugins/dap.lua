@@ -17,8 +17,7 @@ local function is_executable(path)
     return vim.uv.fs_stat(path) ~= nil
 end
 
-local python_path_within_venv = is_windows
-    and vim.fs.joinpath("Scripts", "python.exe")
+local python_path_within_venv = is_windows and vim.fs.joinpath("Scripts", "python.exe")
     or vim.fs.joinpath("bin", "python")
 
 local function python_in_dir(dir)
@@ -93,7 +92,9 @@ return {
             },
             {
                 "<leader>dL",
-                function() require("dap").set_breakpoint(nil, nil, vim.fn.input("Log: ")) end,
+                function()
+                    require("dap").set_breakpoint(nil, nil, vim.fn.input("Log: "))
+                end,
                 desc = "Set logpoint",
                 noremap = true,
                 silent = true,
@@ -139,7 +140,7 @@ return {
                 function() require("dapui").toggle() end,
                 noremap = true,
                 silent = true,
-            }
+            },
         },
         config = function()
             local dap = require("dap")
@@ -173,7 +174,7 @@ return {
                 show_stop_reason = true,
                 only_first_definition = false,
                 all_references = false,
-                virt_text_pos = 'eol',
+                virt_text_pos = "eol",
             })
 
             -- Python adapter
@@ -196,15 +197,30 @@ return {
                     pythonPath = get_python_env_path,
                     console = "integratedTerminal",
                     justMyCode = false,
-                }
+                },
             }
 
             -- Breakpoint sign definitions
-            vim.fn.sign_define("DapBreakpoint", { text = '', texthl = 'DiagnosticError' })
-            vim.fn.sign_define("DapBreakpointCondition", { text = '󰋗', texthl = 'DiagnosticError' })
-            vim.fn.sign_define("DapLogPoint", { text = 'Ⓛ', texthl = 'DiagnosticError' })
-            vim.fn.sign_define("DapStopped", { text = '󰁔', texthl = 'DiagnosticHint', linehl = 'Visual' })
-            vim.fn.sign_define("DapBreakpointRejected", { text = '', texthl = 'DiagnosticWarning' })
+            vim.fn.sign_define(
+                "DapBreakpoint",
+                { text = "", texthl = "DiagnosticError" }
+            )
+            vim.fn.sign_define(
+                "DapBreakpointCondition",
+                { text = "󰋗", texthl = "DiagnosticError" }
+            )
+            vim.fn.sign_define(
+                "DapLogPoint",
+                { text = "Ⓛ", texthl = "DiagnosticError" }
+            )
+            vim.fn.sign_define(
+                "DapStopped",
+                { text = "󰁔", texthl = "DiagnosticHint", linehl = "Visual" }
+            )
+            vim.fn.sign_define(
+                "DapBreakpointRejected",
+                { text = "", texthl = "DiagnosticWarning" }
+            )
 
             -- Auto-open DAP UI
             dap.listeners.before.attach.dapui_config = function()

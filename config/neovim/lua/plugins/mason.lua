@@ -1,7 +1,7 @@
 return {
     "mason-org/mason.nvim",
     keys = {
-        { "<leader>M", "<cmd>Mason<cr>", desc = "Open Mason", }
+        { "<leader>M", "<cmd>Mason<cr>", desc = "Open Mason" },
     },
     opts = {
         ui = {
@@ -9,7 +9,7 @@ return {
                 package_installed = "✓",
                 package_pending = "➜",
                 package_uninstalled = "✗",
-            }
-        }
+            },
+        },
     },
 }

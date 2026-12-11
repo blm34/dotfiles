@@ -1,7 +1,7 @@
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "lazygit",
     callback = function(args)
-        vim.keymap.set("t", "j", "j", {buffer = args.buf, nowait = true })
+        vim.keymap.set("t", "j", "j", { buffer = args.buf, nowait = true })
     end,
 })
 
@@ -25,6 +25,10 @@ return {
 
     keys = {
         { "<leader>gg", "<CMD>LazyGit<CR>", desc = "Open LazyGit" },
-        { "<leader>gh", "<CMD>LazyGitFilterCurrentFile<CR>", desc = "Current file's commits" },
+        {
+            "<leader>gh",
+            "<CMD>LazyGitFilterCurrentFile<CR>",
+            desc = "Current file's commits",
+        },
     },
 }

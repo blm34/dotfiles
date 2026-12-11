@@ -2,9 +2,8 @@ local is_windows = require("helpers.os").is_windows
 
 if is_windows then
     local powershell_options = {
-        shell = vim.fn.executable "pwsh" == 1 and "pwsh" or "powershell",
-        shellcmdflag =
-        "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
+        shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell",
+        shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
         shellredir = "-RedirectStandardOutput %s -NoNewWindow -Wait",
         shellpipe = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode",
         shellquote = "",
@@ -30,7 +29,7 @@ local function open_floating_terminal()
         },
         on_open = function(term)
             apply_keymaps(term, false)
-        end
+        end,
     }):toggle()
 end
 
@@ -44,24 +43,51 @@ local function get_persistent_terminal(num)
             close_on_exit = false,
             on_open = function(term)
                 apply_keymaps(term, true)
-            end
+            end,
         })
     end
     return terminals[num]
 end
 
 apply_keymaps = function(term, is_persistent)
-    vim.keymap.set({ "t", "n" }, "<Esc><Esc>", "<cmd>close<cr>", { buffer = term.bufnr, desc = "Close terminal" })
-    vim.keymap.set("t", "<C-q>", "<C-\\><C-n>", { buffer = term.bufnr, desc = "Terminal: normal mode" })
+    vim.keymap.set(
+        { "t", "n" },
+        "<Esc><Esc>",
+        "<cmd>close<cr>",
+        { buffer = term.bufnr, desc = "Close terminal" }
+    )
+    vim.keymap.set(
+        "t",
+        "<C-q>",
+        "<C-\\><C-n>",
+        { buffer = term.bufnr, desc = "Terminal: normal mode" }
+    )
 
     if is_persistent then
-        vim.keymap.set("t", "<M-0>", open_floating_terminal, { buffer = term.bufnr, desc = "Open temporary terminal" })
-        vim.keymap.set("t", "<M-4>", function() get_persistent_terminal(1):toggle() end,
-            { buffer = term.bufnr, desc = "Toggle terminal 1" })
-        vim.keymap.set("t", "<M-5>", function() get_persistent_terminal(2):toggle() end,
-            { buffer = term.bufnr, desc = "Toggle terminal 2" })
-        vim.keymap.set("t", "<M-6>", function() get_persistent_terminal(3):toggle() end,
-            { buffer = term.bufnr, desc = "Toggle terminal 3" })
+        vim.keymap.set(
+            "t",
+            "<M-0>",
+            open_floating_terminal,
+            { buffer = term.bufnr, desc = "Open temporary terminal" }
+        )
+        vim.keymap.set(
+            "t",
+            "<M-4>",
+            function() get_persistent_terminal(1):toggle() end,
+            { buffer = term.bufnr, desc = "Toggle terminal 1" }
+        )
+        vim.keymap.set(
+            "t",
+            "<M-5>",
+            function() get_persistent_terminal(2):toggle() end,
+            { buffer = term.bufnr, desc = "Toggle terminal 2" }
+        )
+        vim.keymap.set(
+            "t",
+            "<M-6>",
+            function() get_persistent_terminal(3):toggle() end,
+            { buffer = term.bufnr, desc = "Toggle terminal 3" }
+        )
     end
 end
 
@@ -69,10 +95,26 @@ return {
     "akinsho/toggleterm.nvim",
     version = "*",
     keys = {
-        { "<M-0>", open_floating_terminal,                             desc = "Open temporary terminal" },
-        { "<M-4>", function() get_persistent_terminal(1):toggle() end, desc = "Toggle terminal 1" },
-        { "<M-5>", function() get_persistent_terminal(2):toggle() end, desc = "Toggle terminal 2" },
-        { "<M-6>", function() get_persistent_terminal(3):toggle() end, desc = "Toggle terminal 3" },
+        {
+            "<M-0>",
+            open_floating_terminal,
+            desc = "Open temporary terminal",
+        },
+        {
+            "<M-4>",
+            function() get_persistent_terminal(1):toggle() end,
+            desc = "Toggle terminal 1",
+        },
+        {
+            "<M-5>",
+            function() get_persistent_terminal(2):toggle() end,
+            desc = "Toggle terminal 2",
+        },
+        {
+            "<M-6>",
+            function() get_persistent_terminal(3):toggle() end,
+            desc = "Toggle terminal 3",
+        },
     },
     opts = {
         open_mapping = nil,

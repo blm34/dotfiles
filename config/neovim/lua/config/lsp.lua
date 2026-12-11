@@ -18,19 +18,35 @@ local function on_attach(client, bufnr)
     -- Navigation / Search
 
     if client:supports_method("textDocument/references") then
-        keymap("<leader>flr", "<cmd>Telescope lsp_references<cr>", "Search LSP references")
+        keymap(
+            "<leader>flr",
+            "<cmd>Telescope lsp_references<cr>",
+            "Search LSP references"
+        )
     end
 
     if client:supports_method("textDocument/typeDefinition") then
-        keymap("<leader>flt", "<cmd>Telescope lsp_type_definitions<cr>", "Search type definitions")
+        keymap(
+            "<leader>flt",
+            "<cmd>Telescope lsp_type_definitions<cr>",
+            "Search type definitions"
+        )
     end
 
     if client:supports_method("textDocument/documentSymbol") then
-        keymap("<leader>fls", "<cmd>Telescope lsp_document_symbols<cr>", "Search LSP symbols")
+        keymap(
+            "<leader>fls",
+            "<cmd>Telescope lsp_document_symbols<cr>",
+            "Search LSP symbols"
+        )
     end
 
     if client:supports_method("workspace/symbol") then
-        keymap("<leader>flS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", "Search workspace symbols")
+        keymap(
+            "<leader>flS",
+            "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>",
+            "Search workspace symbols"
+        )
     end
 
     if client:supports_method("textDocument/definition") then
@@ -42,19 +58,36 @@ local function on_attach(client, bufnr)
     end
 
     if client:supports_method("textDocument/implementation") then
-        keymap("<leader>fli", "<cmd>Telescope lsp_implementations<cr>", "Search implementations")
+        keymap(
+            "<leader>fli",
+            "<cmd>Telescope lsp_implementations<cr>",
+            "Search implementations"
+        )
     end
 
     if client:supports_method("textDocument/prepareCallHierarchy") then
-        keymap("<leader>flc", "<cmd>Telescope lsp_incoming_calls<cr>", "Search incoming calls")
-        keymap("<leader>flC", "<cmd>Telescope lsp_outgoing_calls<cr>", "Search outgoing calls")
+        keymap(
+            "<leader>flc",
+            "<cmd>Telescope lsp_incoming_calls<cr>",
+            "Search incoming calls"
+        )
+        keymap(
+            "<leader>flC",
+            "<cmd>Telescope lsp_outgoing_calls<cr>",
+            "Search outgoing calls"
+        )
     end
 
     -- Editing
 
     if client:supports_method("textDocument/codeAction") then
         require("config.lightbulb").attach_lightbulb(bufnr, client)
-        keymap("<leader>ca", vim.lsp.buf.code_action, "See available code actions", { "n", "v" })
+        keymap(
+            "<leader>ca",
+            vim.lsp.buf.code_action,
+            "See available code actions",
+            { "n", "v" }
+        )
     end
 
     if client:supports_method("textDocument/rename") then
@@ -64,7 +97,8 @@ local function on_attach(client, bufnr)
     -- Visual aids
 
     if client:supports_method("textDocument/documentHighlight") then
-        local augroup = vim.api.nvim_create_augroup("blm34/cursor_highlights", { clear = false })
+        local augroup =
+            vim.api.nvim_create_augroup("blm34/cursor_highlights", { clear = false })
         vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
 
         vim.api.nvim_create_autocmd({ "CursorHold", "InsertLeave" }, {
@@ -87,14 +121,21 @@ local function on_attach(client, bufnr)
 
         local function toggle_inlay_hints()
             vim.b[bufnr].inlay_hints = not vim.b[bufnr].inlay_hints
-            vim.notify(string.format("%s inlay hints...", vim.b[bufnr].inlay_hints and "Enabling" or "Disabling"), vim.log.levels.INFO)
+            vim.notify(
+                string.format(
+                    "%s inlay hints...",
+                    vim.b[bufnr].inlay_hints and "Enabling" or "Disabling"
+                ),
+                vim.log.levels.INFO
+            )
             vim.lsp.inlay_hint.enable(vim.b[bufnr].inlay_hints, { bufnr = bufnr })
         end
 
         keymap("<leader>h", toggle_inlay_hints, "Toggle inlay hints")
 
-        local augroup = vim.api.nvim_create_augroup("blm34/toggle_inlay_hints", { clear = false })
-        vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr})
+        local augroup =
+            vim.api.nvim_create_augroup("blm34/toggle_inlay_hints", { clear = false })
+        vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
 
         vim.api.nvim_create_autocmd("InsertEnter", {
             group = augroup,
@@ -131,7 +172,11 @@ local function format_diagnostic_virtual_text(diagnostic)
 
     local message = icons[vim.diagnostic.severity[diagnostic.severity]]
     if diagnostic.source then
-        message = string.format("%s %s", message, special_sources[diagnostic.source] or diagnostic.source)
+        message = string.format(
+            "%s %s",
+            message,
+            special_sources[diagnostic.source] or diagnostic.source
+        )
     end
     if diagnostic.code then
         message = string.format("%s[%s]", message, diagnostic.code)
@@ -148,7 +193,7 @@ vim.diagnostic.config({
             [vim.diagnostic.severity.WARN] = icons.WARN .. " ",
             [vim.diagnostic.severity.INFO] = icons.INFO .. " ",
             [vim.diagnostic.severity.HINT] = icons.HINT .. " ",
-        }
+        },
     },
     -- Define virtual text
     virtual_text = {

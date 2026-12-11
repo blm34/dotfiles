@@ -9,10 +9,10 @@ vim.opt.number = true
 vim.opt.cursorline = true
 
 -- Indentation options
-vim.opt.tabstop = 4        -- How many spaces to use to visualise a tab character
-vim.opt.softtabstop = 4    -- How many spaces to insert when pressing tab
-vim.opt.shiftwidth = 4     -- How much indentation changes when using indent commands e.g. << and >>
-vim.opt.expandtab = true   -- Use spaces instead of tab
+vim.opt.tabstop = 4 -- How many spaces to use to visualise a tab character
+vim.opt.softtabstop = 4 -- How many spaces to insert when pressing tab
+vim.opt.shiftwidth = 4 -- How much indentation changes when using indent commands e.g. << and >>
+vim.opt.expandtab = true -- Use spaces instead of tab
 vim.opt.smartindent = true -- Automatically adjust indentation for code-like structures
 
 -- Disable line wrapping for lines longer than the window width
@@ -21,12 +21,16 @@ vim.opt.wrap = false
 -- Search options
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
-vim.keymap.set("n", "<ESC>", "<cmd>nohlsearch<CR>",
-    { silent = true, noremap = true, desc = "Turn off search highlights" })
+vim.keymap.set(
+    "n",
+    "<ESC>",
+    "<cmd>nohlsearch<CR>",
+    { silent = true, noremap = true, desc = "Turn off search highlights" }
+)
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
-vim.o.winborder = 'rounded'
+vim.o.winborder = "rounded"
 
 -- Show whitespace
 vim.opt.list = true
@@ -65,7 +69,7 @@ end
 vim.o.cmdheight = 0
 
 -- Ignore files matching patterns in wildcards
-vim.opt.wildignore:append {
-    '*.pyc',
-    '.git/**',
-}
+vim.opt.wildignore:append({
+    "*.pyc",
+    ".git/**",
+})

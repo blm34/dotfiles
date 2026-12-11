@@ -17,17 +17,57 @@ vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up" })
 
 -- Copy and paste to/from system keyboard
-vim.keymap.set({ "n", "x" }, "<leader>p", "\"+p", { desc = "Paste below from system clipboard" })
-vim.keymap.set({ "n", "x" }, "<leader>P", "\"+P", { desc = "Paste above from system clipboard" })
-vim.keymap.set({ "n", "v" }, "<leader>y", "\"+y", { desc = "Yank to system clipboard" })
+vim.keymap.set(
+    { "n", "x" },
+    "<leader>p",
+    '"+p',
+    { desc = "Paste below from system clipboard" }
+)
+vim.keymap.set(
+    { "n", "x" },
+    "<leader>P",
+    '"+P',
+    { desc = "Paste above from system clipboard" }
+)
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 
 -- Quick fix list navigation
-vim.keymap.set("n", "<leader>j", "<cmd>cnext<CR>zz", { desc = "Go to next item in QFL" })
-vim.keymap.set("n", "<leader>k", "<cmd>cprev<CR>zz", { desc = "Go to previous item in QFL" })
-vim.keymap.set("n", "<leader>J", "<cmd>lnext<CR>zz", { desc = "Go to next item in location list" })
-vim.keymap.set("n", "<leader>K", "<cmd>lprev<CR>zz", { desc = "Go to previous item in location list" })
-vim.keymap.set("n", "<leader>qcq", function() vim.fn.setqflist({}, "r") end, { desc = "Clear the qfl" })
-vim.keymap.set("n", "<leader>qcl", function() vim.fn.setloclist(0, {}, "r") end, { desc = "Clear the location list" })
+vim.keymap.set(
+    "n",
+    "<leader>j",
+    "<cmd>cnext<CR>zz",
+    { desc = "Go to next item in QFL" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>k",
+    "<cmd>cprev<CR>zz",
+    { desc = "Go to previous item in QFL" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>J",
+    "<cmd>lnext<CR>zz",
+    { desc = "Go to next item in location list" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>K",
+    "<cmd>lprev<CR>zz",
+    { desc = "Go to previous item in location list" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>qcq",
+    function() vim.fn.setqflist({}, "r") end,
+    { desc = "Clear the qfl" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>qcl",
+    function() vim.fn.setloclist(0, {}, "r") end,
+    { desc = "Clear the location list" }
+)
 
 -- Move between windows with ctrl hjkl keys
 vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Move to window to left" })
@@ -72,11 +112,45 @@ vim.keymap.set("i", "<C-h>", "<C-o>^", { desc = "Jump to start of line" })
 vim.keymap.set("i", "<C-l>", "<C-o>$", { desc = "Jump to end of line" })
 
 -- Resize windows with Ctrl+Arrow keys
-vim.keymap.set("n", "<C-Left>", function() vim.cmd("vertical resize -1") end, { desc = "Decrease window width" })
-vim.keymap.set("n", "<C-Right>", function() vim.cmd("vertical resize +1") end, { desc = "Increase window width" })
-vim.keymap.set("n", "<C-Down>", function() vim.cmd("resize -1") end, { desc = "Decrease window height" })
-vim.keymap.set("n", "<C-Up>", function() vim.cmd("resize +1") end, { desc = "Increase window height" })
+vim.keymap.set(
+    "n",
+    "<C-Left>",
+    function() vim.cmd("vertical resize -1") end,
+    { desc = "Decrease window width" }
+)
+vim.keymap.set(
+    "n",
+    "<C-Right>",
+    function() vim.cmd("vertical resize +1") end,
+    { desc = "Increase window width" }
+)
+vim.keymap.set(
+    "n",
+    "<C-Down>",
+    function() vim.cmd("resize -1") end,
+    { desc = "Decrease window height" }
+)
+vim.keymap.set(
+    "n",
+    "<C-Up>",
+    function() vim.cmd("resize +1") end,
+    { desc = "Increase window height" }
+)
 
 -- Custom jumps
-vim.keymap.set("n", "[e", function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR }) end, { desc = "Previous error" })
-vim.keymap.set("n", "]e", function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end, { desc = "Next error" })
+vim.keymap.set(
+    "n",
+    "[e",
+    function()
+        vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+    end,
+    { desc = "Previous error" }
+)
+vim.keymap.set(
+    "n",
+    "]e",
+    function()
+        vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+    end,
+    { desc = "Next error" }
+)

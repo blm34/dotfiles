@@ -11,27 +11,27 @@ local function update_colour_column()
     local buf = vim.api.nvim_get_current_buf()
     local win = vim.api.nvim_get_current_win()
 
-        -- Ignore special buffers
-        if vim.bo[buf].buftype ~= "" then return end
+    -- Ignore special buffers
+    if vim.bo[buf].buftype ~= "" then return end
 
-        -- Ignore specific filetypes
-        if ignored_filetypes[vim.bo[buf].filetype] then
-            vim.wo[win].colorcolumn = ""
-            return
-        end
-
-        local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
-        local show = false
-
-        for _, line in ipairs(lines) do
-            if vim.fn.strdisplaywidth(line) > column then
-                show = true
-                break
-            end
-        end
-
-        vim.wo[win].colorcolumn = show and tostring(column) or ""
+    -- Ignore specific filetypes
+    if ignored_filetypes[vim.bo[buf].filetype] then
+        vim.wo[win].colorcolumn = ""
+        return
     end
+
+    local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+    local show = false
+
+    for _, line in ipairs(lines) do
+        if vim.fn.strdisplaywidth(line) > column then
+            show = true
+            break
+        end
+    end
+
+    vim.wo[win].colorcolumn = show and tostring(column) or ""
+end
 
 local function debounced_update_colour_column()
     timer:stop()
@@ -43,7 +43,8 @@ local function debounced_update_colour_column()
     end)
 end
 
-local augroup = vim.api.nvim_create_augroup( "blm34/DynamicColourColumn", { clear = true })
+local augroup =
+    vim.api.nvim_create_augroup("blm34/DynamicColourColumn", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufEnter", "TextChanged", "TextChangedI" }, {
     group = augroup,

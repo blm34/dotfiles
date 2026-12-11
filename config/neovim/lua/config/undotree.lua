@@ -62,7 +62,6 @@ vim.api.nvim_create_autocmd({ "TextChanged", "InsertLeave" }, {
     end,
 })
 
-
 --- Toggle the undotree
 local function toggle()
     require("undotree").open({

@@ -27,7 +27,9 @@ return {
                 },
                 [types.choiceNode] = {
                     active = {
-                        virt_text = { { "(choice) <C-j> next, <C-c> pick", "LspInlayHint" } },
+                        virt_text = {
+                            { "(choice) <C-j> next, <C-c> pick", "LspInlayHint" },
+                        },
                     },
                 },
             },

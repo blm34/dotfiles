@@ -5,9 +5,11 @@ local mason_updates = { outdated = {}, checking = false, hooked = false }
 
 --- Get the Mason registry
 local function get_registry()
-    pcall(function()
-        require("lazy").load({ plugins = { "mason.nvim" } })
-    end)
+    pcall(
+        function()
+            require("lazy").load({ plugins = { "mason.nvim" } })
+        end
+    )
     local ok, registry = pcall(require, "mason-registry")
     return ok and registry or nil
 end

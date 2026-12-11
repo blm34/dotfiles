@@ -3,9 +3,9 @@ local M = {}
 -- Diagnostics
 M.diagnostics = {
     ERROR = "",
-    WARN  = "",
-    INFO  = "",
-    HINT  = "",
+    WARN = "",
+    INFO = "",
+    HINT = "",
 }
 
 -- Folding

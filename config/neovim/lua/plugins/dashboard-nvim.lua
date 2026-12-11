@@ -1,10 +1,12 @@
 local function git_branch()
-    local ok, result = pcall(function()
-        return vim.system(
-            { "git", "branch", "--show-current" },
-            { text = true, cwd = vim.fn.getcwd() }
-        ):wait(500)
-    end)
+    local ok, result = pcall(
+        function()
+            return vim.system(
+                { "git", "branch", "--show-current" },
+                { text = true, cwd = vim.fn.getcwd() }
+            ):wait(500)
+        end
+    )
 
     if not ok or result.code ~= 0 then
         return nil
@@ -46,8 +48,16 @@ return {
                 item("", "Search Content", "s", "Telescope live_grep"),
                 item("", "New File", "n", "enew | startinsert"),
                 item("", "Recent Files", "r", "Telescope oldfiles"),
-                item("", "Neovim Config", "c",
-                    function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") }) end),
+                item(
+                    "",
+                    "Neovim Config",
+                    "c",
+                    function()
+                        require("telescope.builtin").find_files({
+                            cwd = vim.fn.stdpath("config"),
+                        })
+                    end
+                ),
                 item("", "Update Plugins", "u", "Lazy"),
                 item("󰈆", "Quit", "q", "qa"),
             }

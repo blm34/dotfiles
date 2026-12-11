@@ -15,7 +15,7 @@ return {
         {
             "<leader>tt",
             function() require("neotest").run.run() end,
-            desc = "Run closest test"
+            desc = "Run closest test",
         },
         {
             "<leader>tf",
@@ -64,7 +64,7 @@ return {
                 require("neotest-python")({
                     dap = { justMyCode = false },
                 }),
-            }
+            },
         })
-    end
+    end,
 }

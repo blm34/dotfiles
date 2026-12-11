@@ -19,14 +19,15 @@ return {
                 end,
 
                 config = function(opts)
-                    opts.autohide = opts.autohide or (vim.fn.mode(true):find("no") and vim.v.operator == "y")
+                    opts.autohide = opts.autohide
+                        or (vim.fn.mode(true):find("no") and vim.v.operator == "y")
 
                     opts.jump_labels = opts.jump_labels
                         and vim.fn.mode(true):find("no") == nil
                         and vim.v.count == 0
                         and vim.fn.reg_executing() == ""
                         and vim.fn.reg_recording() == ""
-                end
+                end,
             },
         },
         label = {
@@ -52,6 +53,6 @@ return {
             function() require("flash").remote() end,
             mode = "o",
             desc = "Remote Flash",
-        }
+        },
     },
 }

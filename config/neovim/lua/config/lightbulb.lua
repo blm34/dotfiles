@@ -11,7 +11,6 @@ assert(timer, "Lightbulb timer was not initialised")
 
 local updated_bufnr = nil
 
-
 -- Update the current lightbulb
 local function update_extmark(bufnr, line)
     if not bufnr or not vim.api.nvim_buf_is_valid(bufnr) then return end
@@ -34,7 +33,8 @@ local function render(bufnr, client)
     if vim.api.nvim_win_get_buf(winnr) ~= bufnr then return end
 
     local line = vim.api.nvim_win_get_cursor(winnr)[1] - 1
-    local diagnostics = vim.lsp.diagnostic.from(vim.diagnostic.get(bufnr, { lnum = line }))
+    local diagnostics =
+        vim.lsp.diagnostic.from(vim.diagnostic.get(bufnr, { lnum = line }))
 
     local params = vim.lsp.util.make_range_params(winnr, client.offset_encoding)
     params.context = {
@@ -55,7 +55,10 @@ local function update(bufnr, client)
     timer:start(250, 0, function()
         timer:stop()
         vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(bufnr) and vim.api.nvim_get_current_buf() == bufnr then
+            if
+                vim.api.nvim_buf_is_valid(bufnr)
+                and vim.api.nvim_get_current_buf() == bufnr
+            then
                 render(bufnr, client)
             end
         end)
@@ -64,7 +67,9 @@ end
 
 M.attach_lightbulb = function(bufnr, client)
     local buf_group_name = lb_name .. tostring(bufnr)
-    if pcall(vim.api.nvim_get_autocmds, { group = buf_group_name, buffer = bufnr }) then return end
+    if pcall(vim.api.nvim_get_autocmds, { group = buf_group_name, buffer = bufnr }) then
+        return
+    end
 
     local lb_buf_group = vim.api.nvim_create_augroup(buf_group_name, { clear = true })
     vim.api.nvim_create_autocmd("CursorMoved", {
@@ -91,7 +96,7 @@ M.attach_lightbulb = function(bufnr, client)
         buffer = bufnr,
         callback = function()
             pcall(vim.api.nvim_del_augroup_by_name, buf_group_name)
-        end
+        end,
     })
 end
 

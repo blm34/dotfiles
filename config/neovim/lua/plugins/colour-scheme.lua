@@ -8,6 +8,6 @@ return {
             term_colors = true,
             dim_inactive = { enabled = true },
         })
-        vim.cmd.colorscheme "catppuccin-nvim"
-    end
+        vim.cmd.colorscheme("catppuccin-nvim")
+    end,
 }

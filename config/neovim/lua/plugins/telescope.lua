@@ -1,67 +1,67 @@
 return {
-    'nvim-telescope/telescope.nvim',
+    "nvim-telescope/telescope.nvim",
     lazy = true,
     dependencies = {
-        'nvim-lua/plenary.nvim',
+        "nvim-lua/plenary.nvim",
     },
     cmd = "Telescope",
     keys = {
         {
-            '<leader>ff',
+            "<leader>ff",
             function() require("telescope.builtin").find_files() end,
-            desc = 'Search files in telescope',
+            desc = "Search files in telescope",
         },
         {
-            '<leader>fc',
+            "<leader>fc",
             function() require("telescope.builtin").live_grep() end,
-            desc = 'Search file contents in telescope',
+            desc = "Search file contents in telescope",
         },
         {
-            '<leader>fw',
+            "<leader>fw",
             function() require("telescope.builtin").grep_string() end,
-            desc = 'Search word under cursor in telescope',
+            desc = "Search word under cursor in telescope",
         },
         {
-            '<leader>fb',
+            "<leader>fb",
             function() require("telescope.builtin").buffers() end,
-            desc = 'Search buffers in telescope',
+            desc = "Search buffers in telescope",
         },
         {
-            '<leader>fh',
+            "<leader>fh",
             function() require("telescope.builtin").help_tags() end,
-            desc = 'Search help tags in telescope',
+            desc = "Search help tags in telescope",
         },
         {
-            '<leader>fr',
+            "<leader>fr",
             function() require("telescope.builtin").oldfiles() end,
-            desc = 'Search recent files in telescope',
+            desc = "Search recent files in telescope",
         },
         {
-            '<leader>fk',
+            "<leader>fk",
             function() require("telescope.builtin").keymaps() end,
-            desc = 'Search keymaps in telescope',
+            desc = "Search keymaps in telescope",
         },
         {
-            '<leader>fgc',
+            "<leader>fgc",
             function() require("telescope.builtin").git_commits() end,
-            desc = 'Search git commits',
+            desc = "Search git commits",
         },
         {
-            '<leader>fgf',
+            "<leader>fgf",
             function() require("telescope.builtin").git_bcommits() end,
-            desc = 'Search git commits (current file)',
+            desc = "Search git commits (current file)",
         },
         {
-            '<leader>fgs',
+            "<leader>fgs",
             function() require("telescope.builtin").git_stash() end,
-            desc = 'Search git stash',
+            desc = "Search git stash",
         },
     },
     config = function()
-        local actions = require('telescope.actions')
-        local action_state = require('telescope.actions.state')
+        local actions = require("telescope.actions")
+        local action_state = require("telescope.actions.state")
 
-        require('telescope').setup({
+        require("telescope").setup({
             defaults = {
                 path_display = { "truncate" },
                 mappings = {
@@ -89,7 +89,14 @@ return {
             pickers = {
                 find_files = {
                     hidden = true,
-                    find_command = { "fd", "--type", "f", "--hidden", "--exclude", ".git" },
+                    find_command = {
+                        "fd",
+                        "--type",
+                        "f",
+                        "--hidden",
+                        "--exclude",
+                        ".git",
+                    },
                 },
                 live_grep = {
                     additional_args = { "--hidden", "--glob", "!**/.git/*" },
@@ -107,13 +114,11 @@ return {
                         height = 0.4,
                     },
                 },
-                lsp_incoming_calls = {
-                },
+                lsp_incoming_calls = {},
                 lsp_document_symbols = {
                     symbol_width = 40,
                 },
-                lsp_dynamic_workspace_symbols = {
-                },
+                lsp_dynamic_workspace_symbols = {},
             },
         })
     end,

@@ -23,7 +23,7 @@ return {
             "<leader>O",
             "<cmd>topleft 40vsplit | Oil<cr>",
             desc = "Open oil in vertical split",
-        }
+        },
     },
     opts = {
         default_file_explorer = true,
@@ -43,17 +43,17 @@ return {
             ["<C-s>"] = {
                 "actions.select",
                 desc = "Horizontal split",
-                opts = { horizontal = true }
+                opts = { horizontal = true },
             },
             ["<C-v>"] = {
                 "actions.select",
                 desc = "Vertical split",
-                opts = { vertical = true }
+                opts = { vertical = true },
             },
             ["gd"] = {
                 desc = "Toggle file detail view",
                 callback = toggle_file_details,
-            }
-        }
+            },
+        },
     },
 }

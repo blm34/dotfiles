@@ -24,7 +24,7 @@ return {
                     "TelescopeResults",
                     "",
                     "dashboard",
-                }
+                },
             },
         })
     end,

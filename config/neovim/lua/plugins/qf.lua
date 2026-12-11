@@ -60,10 +60,25 @@ vim.api.nvim_create_autocmd("FileType", {
     desc = "Set keymaps local to the qfl",
     pattern = "qf",
     callback = function()
-        vim.keymap.set("n", "dd", delete_qfl_line, { buffer = true, desc = "Delete qf entry" })
-        vim.keymap.set("x", "d", delete_qfl_range, { buffer = true, desc = "Delete qf entries" })
-        vim.keymap.set("n", "<Space><CR>", preview_entry, { buffer = true, desc = "Preview qf entry" })
-    end
+        vim.keymap.set(
+            "n",
+            "dd",
+            delete_qfl_line,
+            { buffer = true, desc = "Delete qf entry" }
+        )
+        vim.keymap.set(
+            "x",
+            "d",
+            delete_qfl_range,
+            { buffer = true, desc = "Delete qf entries" }
+        )
+        vim.keymap.set(
+            "n",
+            "<Space><CR>",
+            preview_entry,
+            { buffer = true, desc = "Preview qf entry" }
+        )
+    end,
 })
 
 return {
@@ -81,22 +96,22 @@ return {
     keys = {
         {
             "<leader>qq",
-            function() require('qf').toggle('c', true) end,
+            function() require("qf").toggle("c", true) end,
             desc = "Toggle qfl",
         },
         {
             "<leader>ql",
-            function() require('qf').toggle('l', true) end,
+            function() require("qf").toggle("l", true) end,
             desc = "Toggle location list",
         },
         {
             "]q",
-            function() require('qf').below('visible') end,
+            function() require("qf").below("visible") end,
             desc = "Got to next entry from cursor in visible list",
         },
         {
             "[q",
-            function() require('qf').above('visible') end,
+            function() require("qf").above("visible") end,
             desc = "Got to previous entry from cursor in visible list",
         },
     },

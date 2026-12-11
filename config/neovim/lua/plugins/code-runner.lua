@@ -24,7 +24,9 @@ return {
         },
         {
             "<leader>rnr",
-            function() require("code-runner").run_file_from_register({ new_terminal = true }) end,
+            function()
+                require("code-runner").run_file_from_register({ new_terminal = true })
+            end,
             desc = "Run file from register in a new terminal",
         },
         {

@@ -36,7 +36,7 @@ return {
         "requirements.txt",
         ".git",
         "venv",
-        ".venv"
+        ".venv",
     },
     before_init = function(_, config)
         config.settings = config.settings or {}
@@ -59,7 +59,7 @@ return {
                 reportUnusedClass = "none",
                 reportUnusedParameter = "none",
                 reportGeneralTypeIssues = true,
-            }
-        }
-    }
+            },
+        },
+    },
 }

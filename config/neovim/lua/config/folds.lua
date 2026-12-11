@@ -20,18 +20,18 @@ vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 
 -- Only show the fold column when there are folds
-vim.opt.foldcolumn = 'auto'
+vim.opt.foldcolumn = "auto"
 
 -- Custom fold text
 vim.opt.foldtext = "v:lua.CustomFoldText()"
 
 -- Characters to use to show folds in fold column
 vim.opt.fillchars = {
-    fold = ' ',
+    fold = " ",
     foldclose = icons.closed,
     foldopen = icons.open,
-    foldsep = ' ',
-    foldinner = ' ',
+    foldsep = " ",
+    foldinner = " ",
 }
 
 --- Check if an LSP is attached that supports folding
@@ -77,8 +77,8 @@ local function update_folding(buf)
     end
 end
 
-
-local fold_source_group = vim.api.nvim_create_augroup("blm34/DynamicFolding", { clear = true })
+local fold_source_group =
+    vim.api.nvim_create_augroup("blm34/DynamicFolding", { clear = true })
 
 -- Update fold method when entering a buffer or changing filetype
 vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {
@@ -98,5 +98,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.api.nvim_create_autocmd("LspDetach", {
     group = fold_source_group,
     desc = "Re-evaluate folding method when lsp detaches",
-    callback = function(ev) vim.schedule(function() update_folding(ev.buf) end) end,
+    callback = function(ev)
+        vim.schedule(function() update_folding(ev.buf) end)
+    end,
 })

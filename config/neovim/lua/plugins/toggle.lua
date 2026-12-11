@@ -4,13 +4,13 @@ return {
     keys = {
         {
             "<leader>i",
-            function() require('toggle').toggle() end,
-            desc = "Toggle word"
+            function() require("toggle").toggle() end,
+            desc = "Toggle word",
         },
     },
     opts = {
         mappings = {
-            { 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL' },
+            { "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL" },
         },
     },
 }

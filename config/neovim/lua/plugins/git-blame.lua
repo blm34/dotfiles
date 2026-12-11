@@ -13,5 +13,5 @@ return {
         message_template = "<author> • <summary> • <date> • <<sha>>",
         date_format = "%Y-%m-%d %H:%M:%S",
         gitblame_delay = 0,
-    }
+    },
 }
