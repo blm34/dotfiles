@@ -9,7 +9,7 @@ return {
         modes = {
             char = {
                 jump_labels = true,
-                label = { exclude = "hjkliardcqp" },
+                label = { exclude = "hjkliardcqpx" },
 
                 char_actions = function()
                     return {
