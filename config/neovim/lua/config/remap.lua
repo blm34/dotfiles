@@ -137,6 +137,9 @@ vim.keymap.set(
     { desc = "Increase window height" }
 )
 
+-- Diagnostics
+vim.keymap.set("n", "<leader>qd", vim.diagnostic.setloclist, { desc = "Add diagnostics to location list" })
+
 -- Custom jumps
 vim.keymap.set(
     "n",
