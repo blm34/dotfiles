@@ -38,6 +38,7 @@ return {
             { "<leader>t", group = "Test" },
             { "<leader>T", group = "Tab" },
             { "<leader>w", group = "Window" },
+            { "<leader>l", group = "Trouble list" },
         },
     },
     keys = {
