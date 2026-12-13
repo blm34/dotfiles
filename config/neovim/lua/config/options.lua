@@ -43,7 +43,7 @@ vim.opt.termguicolors = true
 vim.opt.scrolloff = 8
 
 -- Set the sign column to always be visible
-vim.opt.signcolumn = "yes"
+vim.opt.signcolumn = "yes:1"
 
 -- Set how new splits should be opened
 vim.opt.splitright = true
