@@ -38,10 +38,6 @@ return {
             { "<leader>t", group = "Test" },
             { "<leader>T", group = "Tab" },
             { "<leader>w", group = "Window" },
-
-            -- LSP builtins
-            { "gd", desc = "Go to definition" },
-            { "gD", desc = "Go to declaration" },
         },
     },
     keys = {
