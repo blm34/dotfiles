@@ -1,8 +1,8 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    event = "VeryLazy",
+    lazy = false,
     build = ":TSUpdate",
-    init = function()
+    config = function()
         local ensure_installed = {
             "lua",
             "python",
@@ -22,14 +22,21 @@ return {
             "vimdoc",
             "yaml",
         }
-        local already_installed = require("nvim-treesitter.config").get_installed()
-        local parsers_to_install = vim.iter(ensure_installed)
-            :filter(
-                function(parser)
-                    return not vim.tbl_contains(already_installed, parser)
-                end
-            )
-            :totable()
-        require("nvim-treesitter").install(parsers_to_install)
+
+        require("nvim-treesitter").install(ensure_installed)
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("blm34/treesitter", { clear = true }),
+            desc = "Start treesitter highlighting",
+            callback = function(ev)
+                local lang = vim.treesitter.language.get_lang(ev.match)
+                if not lang then return end
+
+                local ok, parser = pcall(vim.treesitter.get_parser, ev.buf, lang)
+                if not ok or not parser then return end
+
+                vim.treesitter.start(ev.buf, lang)
+            end,
+        })
     end,
 }
