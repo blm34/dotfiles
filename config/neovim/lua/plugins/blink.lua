@@ -1,7 +1,10 @@
 return {
     "saghen/blink.cmp",
     event = "InsertEnter",
-    dependencies = { "L3MON4D3/LuaSnip" },
+    dependencies = {
+        "L3MON4D3/LuaSnip",
+        "mikavilpas/blink-ripgrep.nvim",
+    },
     version = "1.*",
     opts = {
         keymap = {
@@ -9,7 +12,7 @@ return {
             ["<Tab>"] = { "select_next", "fallback" },
             ["<S-Tab>"] = { "select_prev", "fallback" },
             ["<CR>"] = { "accept", "fallback" },
-            ["<C-e>"] = { "hide", "fallback" },
+            ["<C-e>"] = { "cancel", "fallback" },
             ["<C-u>"] = { "scroll_documentation_up", "fallback" },
             ["<C-d>"] = { "scroll_documentation_down", "fallback" },
             ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
@@ -38,8 +41,12 @@ return {
             documentation = { auto_show = true, auto_show_delay_ms = 500 },
         },
 
+        fuzzy = {
+            sorts = { "exact", "score", "sort_text" },
+        },
+
         sources = {
-            default = { "lsp", "path", "snippets", "buffer" },
+            default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
             per_filetype = {
                 lua = { inherit_defaults = true, "lazydev" },
             },
@@ -48,6 +55,20 @@ return {
                     name = "LazyDev",
                     module = "lazydev.integrations.blink",
                     score_offset = 100,
+                },
+                ripgrep = {
+                    module = "blink-ripgrep",
+                    name = "Ripgrep",
+                    opts = {
+                        prefix_min_len = 3,
+                        project_root_marker = {
+                            ".git",
+                            "pyproject.toml",
+                        },
+                        backend = {
+                            use = "gitgrep-or-ripgrep",
+                        },
+                    },
                 },
             },
         },
