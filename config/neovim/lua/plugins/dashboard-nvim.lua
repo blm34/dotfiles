@@ -1,3 +1,5 @@
+local icons = require("icons").updates
+
 local function git_branch()
     local ok, result = pcall(
         function()
@@ -43,22 +45,23 @@ return {
                 }
             end
 
-            contents = {
+            local contents = {
                 item("", "Find File", "f", "Telescope find_files"),
-                item("", "Search Content", "s", "Telescope live_grep"),
+                item("", "Search Content", "c", "Telescope live_grep"),
                 item("", "New File", "n", "enew | startinsert"),
                 item("", "Recent Files", "r", "Telescope oldfiles"),
                 item(
                     "",
                     "Neovim Config",
-                    "c",
+                    "C",
                     function()
                         require("telescope.builtin").find_files({
                             cwd = vim.fn.stdpath("config"),
                         })
                     end
                 ),
-                item("", "Update Plugins", "u", "Lazy"),
+                item(icons.lazy, "Neovim Plugins", "L", "Lazy"),
+                item(icons.mason, "Mason Packages", "M", "Mason"),
                 item("󰈆", "Quit", "q", "qa"),
             }
 
