@@ -1,12 +1,10 @@
 return {
     "nvim-treesitter/nvim-treesitter-context",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
     },
-    config = function()
-        require("treesitter-context").setup({
-            multiwindow = true,
-        })
-    end,
+    opts = {
+        multiwindow = true,
+    },
 }
