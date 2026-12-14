@@ -1,6 +1,6 @@
 -- Set leader and local leader
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.maplocalleader = ","
 
 -- Turn on line numbers
 vim.opt.number = true
