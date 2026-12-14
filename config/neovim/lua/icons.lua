@@ -17,6 +17,9 @@ M.folding = {
 
 M.code_action = "💡"
 
-M.mason_updates = "󱁤"
+M.updates = {
+    mason = "󱁤",
+    lazy = "",
+}
 
 return M

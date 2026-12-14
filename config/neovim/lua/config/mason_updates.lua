@@ -78,7 +78,7 @@ M.mason_update_count = function()
     if n == 0 then
         return ""
     end
-    return require("icons").mason_updates .. " " .. n
+    return require("icons").updates.mason .. " " .. n
 end
 
 --- True if at least one Mason package has an update
