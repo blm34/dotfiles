@@ -4,7 +4,7 @@ return {
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
     keys = {
         {
-            "<localleader>t",
+            "<localleader>tr",
             "<cmd>RenderMarkdown buf_toggle<cr>",
             desc = "Toggle markdown rendering",
         },
