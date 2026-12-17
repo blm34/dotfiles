@@ -58,14 +58,14 @@ return {
 
         -- Conditionals
         {
-            "]d",
+            "]C",
             jump_to("goto_next", "@conditional.outer"),
             mode = { "n", "x", "o" },
             desc = "Next conditional",
         },
 
         {
-            "[d",
+            "[C",
             jump_to("goto_previous", "@conditional.outer"),
             mode = { "n", "x", "o" },
             desc = "Previous conditional",
