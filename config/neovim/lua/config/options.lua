@@ -15,6 +15,18 @@ vim.opt.shiftwidth = 4 -- How much indentation changes when using indent command
 vim.opt.expandtab = true -- Use spaces instead of tab
 vim.opt.smartindent = true -- Automatically adjust indentation for code-like structures
 
+-- Only show the fold column when there are folds
+vim.opt.foldcolumn = "auto"
+
+-- Characters to use to show folds in fold column
+vim.opt.fillchars = {
+    fold = " ",
+    foldclose = require("icons").folding.closed,
+    foldopen = require("icons").folding.open,
+    foldsep = " ",
+    foldinner = " ",
+}
+
 -- Disable line wrapping for lines longer than the window width
 vim.opt.wrap = false
 
